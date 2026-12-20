@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Hilbert threshold embeddings imply metric cotype two}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{Hilbert threshold embeddings imply metric cotype two}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a metric space admitting a threshold embedding into
+Hilbert space with constant $D$ has metric cotype two with constant at
+most $20D$. This answers Question~1.14 of Ding, Lee and Peres.
+For each map of a discrete torus we use one threshold. Conditional
+averages in the Hilbert target control variation along coordinate lines.
+We move the endpoints of a long jump together inside a small box to
+handle lines on which a single short step could cross the threshold.
+The proof uses only finite averages.
+\end{abstract}
+
+\section{Statement}
+
+Let $(X,d)$ be a metric space and let $D\ge 1$. Suppose that for every
+$t>0$ there is a map $p_t$ into a real Hilbert space $H$ satisfying
+\begin{equation}\label{eq:threshold}
+ \norm{p_t(u)-p_t(v)}\le d(u,v),\qquad
+ d(u,v)\ge t \ \Longrightarrow\
+ \norm{p_t(u)-p_t(v)}\ge t/D
+ \qquad(u,v\in X).
+\end{equation}
+We use the normalization in the proof of \cite[Theorem~3.1]{DLP}.
+The argument also works if the target varies with $t$, and a complex
+Hilbert target may be viewed as a real one.
+
+Write $\T_m^n=(\Z/m\Z)^n$ and $C=\{-1,0,1\}^n$.
+All expectations are uniform, with independent variables unless specified.
+Write $e_j$ for the $j$th coordinate vector.
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:threshold}, for every positive integer $n$ there is
+a positive even integer $m$ such that every $f:\T_m^n\to X$ satisfies
+\begin{equation}\label{eq:cotype}
+ \sum_{j=1}^n \E_{x\in\T_m^n}
+ d\big(f(x+\tfrac m2 e_j),f(x)\big)^2
+ \le (20D)^2 m^2
+ \E_{x\in\T_m^n,\,\varepsilon\in C} d(f(x+\varepsilon),f(x))^2 .
+\end{equation}
+In fact, put $U=3^n$ and $q=2nU$. One may take $m=qr$ for any integer
+$r\ge 32D^2 U q^{n+1}$.
+\end{theorem}
+
+This is metric cotype two as defined in \cite[Definition~1.1]{MN}.
+It answers \cite[Question~1.14]{DLP} in the affirmative. We make no
+claim of optimality for the size of $m$. Its freedom to depend on $n$
+is useful here. We take $r$ large enough that even within a box of
+relative volume $q^{-n}$, at least half the starting points of a
+coordinate path have small accumulated local error.
+
+\section{Hilbert averages and coordinate paths}
+
+Fix a torus, a map $f$, and a threshold $t>0$. Set $F=p_t\circ f$.
+Use the unnormalized local sum $B$ and the normalized short-step energy $S$
+given by
+\[
+ B(x)=\sum_{\varepsilon\in C}d(f(x+\varepsilon),f(x))^2,\qquad
+ S=U^{-1}\E_x B(x).
+\]
+For each $j$ put $G_j(x)=\E[F(x+\varepsilon)\mid\varepsilon_j=0]$
+and $V_j(x)=\norm{G_j(x+e_j)-G_j(x)}^2$.
+
+\begin{lemma}\label{lem:smooth}
+For every $x$ and $j$ one has $\norm{G_j(x)-F(x)}^2\le B(x)$, and
+\[
+ \sum_{j=1}^n V_j(x)\le 6B(x)/U.
+\]
+\end{lemma}
+\begin{proof}
+The first inequality follows from convexity and the Lipschitz bound.
+Let $\chi_j(\varepsilon)=\mathbf 1_{\{\varepsilon_j=1\}}-
+\mathbf 1_{\{\varepsilon_j=0\}}$. These functions are orthogonal and
+have mean zero and squared norm $2/3$ under the uniform probability on $C$.
+For $h(\varepsilon)=F(x+\varepsilon)-F(x)$ put
+$w_j=\E_\varepsilon \chi_j(\varepsilon)h(\varepsilon)$.
+Conditioning on $\varepsilon_j$ gives
+$3w_j=G_j(x+e_j)-G_j(x)$. Expanding the square yields
+\[
+ 0\le \E_\varepsilon\norm{h(\varepsilon)
+ -\tfrac32\sum_j\chi_j(\varepsilon)w_j}^2
+ =\E_\varepsilon\norm{h(\varepsilon)}^2-\tfrac32\sum_j\norm{w_j}^2.
+\]
+Since $\E_\varepsilon\norm{h(\varepsilon)}^2\le B(x)/U$, this proves
+the second inequality.
+\end{proof}
+
+Let $N=m/2$ for even $m$ and fix $j$. Denote the square of a long jump by
+$J_j(x)=d(f(x+Ne_j),f(x))^2$. Define
+\[
+ W_j(x)=\frac{16D^2}{t^2}\sum_{k=0}^{N} B(x+ke_j),\qquad
+ A_j(x)=2t^2+32D^2N\sum_{k=0}^{N-1}V_j(x+ke_j).
+\]
+
+\begin{lemma}\label{lem:path}
+If $W_j(x)\le1$, then $J_j(x)\le A_j(x)$.
+\end{lemma}
+\begin{proof}
+Write $x_k=x+ke_j$, $u_k=f(x_k)$, and $v_k=G_j(x_k)$.
+Since $B(x_k)\le t^2/(16D^2)$, Lemma~\ref{lem:smooth} gives
+$\norm{v_k-p_t(u_k)}\le t/(4D)$. Also $d(u_k,u_{k+1})\le t/(4D)$
+for $k<N$, by the summand for $e_j$ in $B(x_k)$.
+Whenever $d(u_a,u_b)\ge t$, the threshold condition and the two
+endpoint errors therefore give $\norm{v_a-v_b}\ge t/(2D)$.
+
+Start at $a=0$ and take the first later index $b\le N$ with
+$d(u_a,u_b)\ge t$, restarting at $b$ until no such index exists.
+Each completed segment satisfies
+\[
+ d(u_a,u_b)\le 2t\le 4D\norm{v_a-v_b}
+ \le 4D\sum_{k=a}^{b-1}\norm{v_{k+1}-v_k}.
+\]
+Indeed, the distance just before the crossing is less than $t$ and the
+last step costs at most $t$. The remaining segment has endpoint distance
+less than $t$. Consequently
+\[
+ d(u_0,u_N)\le t+4D\sum_{k=0}^{N-1}\norm{v_{k+1}-v_k}.
+\]
+Squaring and applying Cauchy--Schwarz proves the claim.
+\end{proof}
+
+\section{Moving both endpoints}
+
+For $1\le r\le m$ let $P=\{0,\ldots,r-1\}^n\subseteq\T_m^n$.
+Two estimates explain the choice of this set.
+First, for every $b\in P$,
+\begin{equation}\label{eq:move}
+ \E_x d(f(x+b),f(x))^2\le r^2 U S .
+\end{equation}
+Indeed, take $r$ steps with the $i$th coordinate of step $k$ equal to
+$\mathbf 1_{\{k<b_i\}}$ for $0\le k<r$. Each step belongs to $C$.
+Its expected squared length in $X$ is at most $\E_x B(x)=US$ by
+translation invariance. The triangle inequality and Cauchy--Schwarz
+give \eqref{eq:move}. Second, for every $x$, nonnegativity gives
+\begin{equation}\label{eq:mass}
+ \E_{b\in P}W_j(x+b)
+ \le (m/r)^n \E_y W_j(y)
+ = (m/r)^n\,\frac{16D^2(N+1) U S}{t^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:transfer}
+If the right side of \eqref{eq:mass} is at most $1/2$, then
+\[
+ \E_x J_j(x)\le 12r^2 U S+12t^2+192D^2 N^2 \E_x V_j(x).
+\]
+\end{lemma}
+\begin{proof}
+Write $y=x+b$ and $L(x,b)=d(f(x+b),f(x))^2$. We have
+\begin{equation}\label{eq:transfer}
+ J_j(x)\le W_j(y)J_j(x)
+     +3\big(L(x,b)+L(x+Ne_j,b)+A_j(y)\big).
+\end{equation}
+If $W_j(y)>1$ the first term suffices. Otherwise, travel from $x$ to
+$y$, then to $y+Ne_j$, then back to $x+Ne_j$. Apply the triangle
+inequality in $X$, bound the square of a sum of three terms by three
+times the sum of their squares, and use Lemma~\ref{lem:path} at $y$.
+Averaging \eqref{eq:transfer} over $b$ at fixed $x$ bounds the contribution
+of the first term by $J_j(x)/2$. Averaging also over $x$ and using
+\eqref{eq:move} yields
+\[
+ \tfrac12\E_x J_j(x)\le 6r^2US+3\E_y A_j(y).
+\]
+Translation invariance gives the result upon expanding $A_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use $U,q,r,m$ as in the statement, so $m$ is even and $N+1\le m$.
+Choose any $s>0$ with $s^2\ge S$ and put $t=rs$. The right side of
+\eqref{eq:mass} is at most
+\[
+ q^n\frac{16D^2mU}{r^2}=\frac{16D^2Uq^{n+1}}r\le\tfrac12.
+\]
+Sum Lemma~\ref{lem:transfer} over $j$ and use Lemma~\ref{lem:smooth}.
+This gives
+\begin{align*}
+ \sum_j\E_x J_j(x)
+ &\le 12nr^2US+12nr^2s^2+1152D^2N^2 S\\
+ &\le (24nUr^2+288D^2m^2)s^2
+ \le (20D)^2m^2s^2 .
+\end{align*}
+The last step uses $m=2nUr$ and $D\ge1$.
+Taking the infimum over the allowed $s$ proves \eqref{eq:cotype},
+including $S=0$.
+\end{proof}
+
+\section*{Scope of the formalization}
+The accompanying Lean~4 project formalizes the metric cotype assertion
+of Theorem~\ref{thm:main} with constant $20D$. Its entry point is
+\texttt{Threshold.ding\_lee\_peres}. It uses an arbitrary real inner
+product space for the target and does not require completeness. The
+three digits $0,1,2$ encode $0,1,-1$, respectively.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed all proofs, wrote the manuscript
+and the Lean code, and conducted the internal reviews.
+There has been no independent human verification.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{DLP}
+J.~Ding, J.~R.~Lee and Y.~Peres,
+\emph{Markov type and threshold embeddings},
+\href{https://arxiv.org/abs/1208.6088v5}{arXiv:1208.6088v5},
+Question~1.14 and the proof of Theorem~3.1.
+\bibitem{MN}
+M.~Mendel and A.~Naor,
+\emph{Metric cotype},
+\href{https://arxiv.org/abs/math/0506201v5}{arXiv:math/0506201v5},
+Definition~1.1, equation~(6).
+\end{thebibliography}
+\end{document}
